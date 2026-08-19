@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>一生的回响：应激改写生命的6个关键时刻</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg-deep:#0B132B;--bg-mid:#1C2541;--cool-gray:#4B5E77;--alert-red:#E74C3C;
+  --warm-orange:#F39C12;--vital-green:#2ECC71;--deep-purple:#7B2D8E;
+}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;color:#E8ECF1;
+  font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans CN',sans-serif;
+  background:linear-gradient(165deg,#0B132B 0%,#1C2541 50%,#0B132B 100%);}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 20% 0%,rgba(243,156,18,.08),transparent 50%),
+             radial-gradient(ellipse at 80% 100%,rgba(123,45,142,.10),transparent 50%),
+             url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+
+/* ===== 双栏布局 ===== */
+.app{position:relative;z-index:1;max-width:1400px;margin:0 auto;display:flex;gap:30px;padding:30px 50px;min-height:100vh;}
+.left-col{width:42%;position:sticky;top:20px;align-self:flex-start;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:10px;}
+.right-col{width:58%;display:flex;flex-direction:column;gap:20px;padding-right:6px;}
+.right-col::-webkit-scrollbar,.left-col::-webkit-scrollbar{width:8px;}
+.left-col::-webkit-scrollbar-track{background:rgba(75,94,119,.2);border-radius:4px;}
+.right-col::-webkit-scrollbar-thumb,.left-col::-webkit-scrollbar-thumb{background:rgba(75,94,119,.5);border-radius:4px;}
+.left-col::-webkit-scrollbar-thumb:hover{background:rgba(243,156,18,.6);}
+
+/* ===== 顶部标题 ===== */
+.header{text-align:center;padding:20px 10px 24px;}
+.header h1{font-family:'Source Han Serif CN','Noto Serif CJK SC','SimSun',serif;font-weight:900;
+  font-size:clamp(1.8rem,2.4vw,2.4rem);line-height:1.4;letter-spacing:1px;
+  background:linear-gradient(90deg,#F39C12 0%,#E8ECF1 50%,#2ECC71 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.header .subtitle{font-size:clamp(.8rem,.85vw,.9rem);color:#8892A6;letter-spacing:.5px;}
+.header::after{content:'';display:block;width:60px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#F39C12,transparent);}
+
+/* ===== 卡片通用（毛玻璃） ===== */
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;position:relative;overflow:hidden;}
+.glass::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.04),transparent 60%);}
+
+/* ===== 时间轴 ===== */
+.timeline-wrap{padding:16px 0;}
+.timeline{display:flex;justify-content:space-between;align-items:flex-start;position:relative;padding:0 4px;}
+.timeline::before{content:'';position:absolute;top:20px;left:20px;right:20px;height:3px;
+  background:linear-gradient(90deg,#4B5E77,#8892A6,#F39C12,#E67E22,#E74C3C,#7B2D8E);border-radius:2px;z-index:0;opacity:.5;}
+.timeline-node{position:relative;z-index:1;flex:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .3s ease;}
+.timeline-node .circle{width:44px;height:44px;border-radius:50%;background:#2A3550;border:2px solid #4B5E77;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#8892A6;transition:all .4s cubic-bezier(.34,1.56,.64,1);line-height:1;opacity:.88;}
+.timeline-node .label{margin-top:10px;font-size:clamp(.85rem,.9vw,1.1rem);color:#8892A6;white-space:nowrap;transition:all .3s;font-weight:500;}
+.timeline-node.active .circle{background:linear-gradient(135deg,#F39C12,#E67E22);border-color:#F39C12;color:#0B132B;
+  transform:scale(1.25);box-shadow:0 0 0 4px rgba(243,156,18,.15),0 0 25px rgba(243,156,18,.6),0 0 50px rgba(243,156,18,.3);animation:nodePulse 2s infinite ease-in-out;}
+.timeline-node.active .label{color:#F39C12;font-weight:700;transform:scale(1.05);text-shadow:0 0 10px rgba(243,156,18,.5);}
+.timeline-node:hover .circle{border-color:#F39C12;transform:scale(1.1);}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 4px rgba(243,156,18,.15),0 0 25px rgba(243,156,18,.6),0 0 50px rgba(243,156,18,.3);}
+  50%{box-shadow:0 0 0 10px rgba(243,156,18,0),0 0 35px rgba(243,156,18,.8),0 0 70px rgba(243,156,18,.4);}}
+
+/* 时间轴连线进度 */
+.timeline-progress{position:absolute;top:20px;left:20px;height:3px;z-index:1;
+  background:linear-gradient(90deg,#F39C12,#E67E22,#E74C3C);border-radius:2px;transition:all .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 8px rgba(243,156,18,.5);}
+
+/* ===== 动态影响计 ===== */
+.impact-meter{margin-top:20px;}
+.impact-meter .meter-label{font-size:clamp(.8rem,.85vw,.9rem);color:#8892A6;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+.impact-meter .meter-value{font-family:'Source Han Serif CN',serif;font-size:clamp(1.8rem,2vw,2.2rem);font-weight:900;color:#F39C12;transition:color .6s;text-shadow:0 0 10px rgba(243,156,18,.3);}
+.progress-bar-wrap{height:16px;background:rgba(75,94,119,.3);border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.3);}
+.progress-bar{height:100%;border-radius:8px;width:0%;transition:width 1s cubic-bezier(.22,1,.36,1),background 1s ease;position:relative;}
+.progress-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.1) 100%);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.stage-badge{display:inline-block;padding:4px 14px;border-radius:14px;background:rgba(243,156,18,.15);color:#F39C12;font-size:.85rem;font-weight:700;margin-bottom:14px;border:1px solid rgba(243,156,18,.3);}
+
+/* ===== 互动1：滑块 ===== */
+.slider-section{margin-top:20px;}
+.slider-section h3{font-size:clamp(1rem,1.05vw,1.1rem);margin-bottom:14px;color:#E8ECF1;}
+.slider-row{display:flex;align-items:center;gap:16px;}
+.slider-row .slider-label{font-size:.9rem;color:#8892A6;white-space:nowrap;}
+.slider-row .slider-label.low{color:#2ECC71;}
+.slider-row .slider-label.high{color:#E74C3C;}
+.slider-section input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;
+  background:linear-gradient(90deg,#2ECC71,#F39C12,#E74C3C);outline:none;cursor:pointer;}
+.slider-section input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:#fff;border:3px solid #F39C12;cursor:pointer;box-shadow:0 2px 10px rgba(243,156,18,.5);transition:transform .2s;}
+.slider-section input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.slider-score{text-align:center;margin-top:14px;padding:12px;border-radius:10px;background:rgba(243,156,18,.08);border:1px solid rgba(243,156,18,.2);}
+.slider-score .score-text{font-size:.95rem;color:#8892A6;}
+.slider-score .score-num{font-size:1.5rem;font-weight:900;color:#F39C12;margin-left:6px;}
+
+/* ===== 左右对比卡 ===== */
+.compare-cards{display:flex;gap:20px;}
+.compare-card{flex:1;border-radius:16px;padding:24px 20px;position:relative;overflow:hidden;min-height:240px;transition:all .5s ease;background:rgba(255,255,255,.05);}
+.compare-card.left{border-left:3px solid #E74C3C;background:linear-gradient(145deg,rgba(231,76,60,.12),rgba(75,94,119,.15));}
+.compare-card.right{border-right:3px solid #F39C12;background:linear-gradient(145deg,rgba(243,156,18,.10),rgba(46,204,113,.08));}
+.compare-card .card-title{font-size:clamp(1.05rem,1.1vw,1.3rem);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.compare-card.left .card-title{color:#F5B7B1;}
+.compare-card.right .card-title{color:#F5CBA7;}
+.compare-card .card-body{font-size:clamp(.95rem,.98vw,1.05rem);line-height:1.9;color:#D4D9E0;margin-bottom:16px;text-align:justify;}
+.compare-card .card-quote{padding:12px 14px;border-radius:10px;font-size:clamp(.9rem,.93vw,.98rem);font-weight:600;line-height:1.7;margin-top:auto;}
+.compare-card.left .card-quote{background:rgba(231,76,60,.12);color:#F5B7B1;border:1px dashed rgba(231,76,60,.4);}
+.compare-card.right .card-quote{background:rgba(243,156,18,.12);color:#F5CBA7;border:1px dashed rgba(243,156,18,.4);}
+.card-content{display:flex;flex-direction:column;}
+/* 动画 */
+.compare-card.enter-left{animation:slideInLeft .6s cubic-bezier(.22,1,.36,1);}
+.compare-card.enter-right{animation:slideInRight .6s cubic-bezier(.22,1,.36,1);}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+.compare-card.fade-up{animation:fadeUp .6s ease-out;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== 互动2：健康行动选择器 ===== */
+.action-selector h3{font-size:clamp(1.05rem,1.1vw,1.2rem);margin-bottom:16px;color:#E8ECF1;}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.action-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.04);
+  border:2px solid rgba(75,94,119,.4);cursor:pointer;transition:all .3s;font-family:inherit;color:#D4D9E0;font-size:.95rem;text-align:center;}
+.action-btn .emoji{font-size:2rem;transition:transform .3s;}
+.action-btn:hover{border-color:rgba(243,156,18,.5);background:rgba(243,156,18,.08);}
+.action-btn.selected{border-color:#F39C12;background:linear-gradient(145deg,rgba(243,156,18,.2),rgba(231,126,34,.15));transform:scale(1.08);box-shadow:0 4px 20px rgba(243,156,18,.4);}
+.action-btn.selected .emoji{transform:scale(1.15);}
+.action-summary{margin-top:16px;padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(243,156,18,.1),rgba(46,204,113,.08));
+  border:1px solid rgba(243,156,18,.3);font-size:1rem;color:#E8ECF1;text-align:center;font-weight:600;}
+.action-summary strong{color:#F39C12;font-size:1.2rem;}
+
+/* ===== 互动3：问答 ===== */
+.quiz-section h3{font-size:clamp(1.05rem,1.1vw,1.2rem);margin-bottom:16px;color:#E8ECF1;}
+.quiz-card{background:rgba(255,255,255,.04);border:1px solid rgba(75,94,119,.3);border-radius:14px;padding:20px;}
+.quiz-question{font-size:clamp(1rem,1.05vw,1.1rem);line-height:1.7;margin-bottom:18px;color:#E8ECF1;font-weight:600;}
+.quiz-options{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+.quiz-option{padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.05);border:2px solid rgba(75,94,119,.4);
+  cursor:pointer;transition:all .3s;font-size:1rem;color:#D4D9E0;text-align:left;font-family:inherit;}
+.quiz-option:hover:not(.disabled){border-color:#F39C12;background:rgba(243,156,18,.08);}
+.quiz-option.correct{border-color:#2ECC71;background:rgba(46,204,113,.15);color:#2ECC71;}
+.quiz-option.wrong{border-color:#E74C3C;background:rgba(231,76,60,.15);color:#F5B7B1;}
+.quiz-option.disabled{cursor:not-allowed;}
+.quiz-explanation{padding:14px;border-radius:10px;background:rgba(136,146,166,.1);border-left:3px solid #F39C12;font-size:.95rem;line-height:1.7;color:#D4D9E0;margin-bottom:14px;animation:fadeUp .4s ease-out;}
+.quiz-encourage{font-size:1rem;color:#2ECC71;font-weight:600;text-align:center;padding:10px;}
+.quiz-next-btn{display:block;margin:0 auto;padding:12px 28px;border-radius:24px;background:linear-gradient(135deg,#F39C12,#E67E22);
+  color:#0B132B;border:none;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s;}
+.quiz-next-btn:hover{transform:scale(1.05);}
+
+/* ===== 左侧：关键数据卡 ===== */
+.key-stats{margin-top:20px;}
+.key-stats h3{font-size:clamp(1rem,1.05vw,1.1rem);margin-bottom:14px;color:#E8ECF1;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.stat-item{text-align:center;padding:14px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(75,94,119,.3);transition:all .3s;}
+.stat-item .stat-num{font-size:clamp(1.3rem,1.6vw,1.8rem);font-weight:900;line-height:1;margin-bottom:6px;}
+.stat-item .stat-label{font-size:.8rem;color:#8892A6;line-height:1.3;}
+
+/* ===== 左侧：干预要点卡 ===== */
+.key-insights{margin-top:20px;}
+.key-insights h3{font-size:clamp(1rem,1.05vw,1.1rem);margin-bottom:14px;color:#E8ECF1;}
+.insight-list{list-style:none;padding:0;}
+.insight-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;font-size:.95rem;line-height:1.6;color:#D4D9E0;border-bottom:1px dashed rgba(75,94,119,.3);}
+.insight-list li:last-child{border-bottom:none;}
+.insight-list .insight-icon{flex-shrink:0;font-size:1.2rem;}
+.insight-list .insight-text{flex:1;}
+
+/* ===== 左侧：1000天示意 ===== */
+.days-visual{margin-top:20px;text-align:center;}
+.days-visual h3{font-size:clamp(1rem,1.05vw,1.1rem);margin-bottom:12px;color:#E8ECF1;}
+.days-bar{display:flex;height:28px;border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid rgba(75,94,119,.3);}
+.days-segment{flex:1;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:#0B132B;transition:flex .6s ease;}
+.days-segment.preg{background:linear-gradient(135deg,#4B5E77,#8892A6);}
+.days-segment.infant{background:linear-gradient(135deg,#F39C12,#E67E22);}
+.days-segment.child{background:linear-gradient(135deg,#2ECC71,#27AE60);}
+.days-hint{font-size:.85rem;color:#8892A6;line-height:1.5;}
+.days-hint strong{color:#F39C12;}
+
+/* ===== PC专属：科学背景抽屉 ===== */
+.science-drawer-toggle{position:fixed;top:20px;left:20px;z-index:200;
+  background:linear-gradient(135deg,rgba(243,156,18,.9),rgba(231,126,34,.9));color:#0B132B;border:none;
+  padding:10px 18px;border-radius:20px;font-weight:700;font-size:.9rem;cursor:pointer;
+  box-shadow:0 4px 20px rgba(243,156,18,.4);transition:transform .2s;font-family:inherit;}
+.science-drawer-toggle:hover{transform:scale(1.05);}
+.science-drawer{position:fixed;top:0;left:-400px;width:380px;max-width:90vw;height:100vh;background:linear-gradient(165deg,#1C2541,#0B132B);
+  border-right:1px solid rgba(243,156,18,.3);z-index:201;transition:left .4s cubic-bezier(.22,1,.36,1);overflow-y:auto;padding:40px 24px 24px;box-shadow:4px 0 30px rgba(0,0,0,.5);}
+.science-drawer.open{left:0;}
+.science-drawer h2{font-size:1.3rem;color:#F39C12;margin-bottom:20px;font-family:'Source Han Serif CN',serif;}
+.science-drawer p{font-size:.95rem;line-height:1.9;color:#D4D9E0;text-align:justify;margin-bottom:14px;}
+.science-drawer-close{position:absolute;top:16px;right:16px;background:none;border:none;color:#8892A6;font-size:1.5rem;cursor:pointer;}
+.science-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;}
+.science-overlay.show{display:block;}
+
+/* ===== PC专属：延伸阅读 ===== */
+.extended-read h3{font-size:1.1rem;color:#F39C12;margin-bottom:14px;}
+.extended-read ul{list-style:none;padding:0;}
+.extended-read li{padding:12px 14px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:10px;
+  border-left:3px solid #F39C12;font-size:.95rem;line-height:1.7;color:#D4D9E0;}
+
+/* ===== 互动4：报告弹窗 ===== */
+.report-fab{position:fixed;right:30px;bottom:30px;z-index:150;width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,#F39C12,#E67E22);color:#0B132B;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 6px 30px rgba(243,156,18,.5);transition:transform .2s;font-family:inherit;animation:fabPulse 2s infinite;}
+.report-fab:hover{transform:scale(1.08);}
+.report-fab .fab-icon{font-size:1.8rem;}
+.report-fab .fab-text{font-size:.7rem;font-weight:700;}
+@keyframes fabPulse{0%,100%{box-shadow:0 6px 30px rgba(243,156,18,.5);}50%{box-shadow:0 6px 40px rgba(243,156,18,.8);}}
+.report-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.report-modal-overlay.show{display:flex;animation:fadeIn .3s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.report-modal{background:linear-gradient(165deg,#1C2541,#0B132B);border:1px solid rgba(243,156,18,.3);border-radius:20px;max-width:500px;width:100%;padding:32px;position:relative;animation:scaleIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes scaleIn{from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);}}
+.report-modal h2{font-size:1.5rem;color:#F39C12;margin-bottom:20px;text-align:center;font-family:'Source Han Serif CN',serif;}
+.report-modal .report-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(75,94,119,.3);font-size:1rem;}
+.report-modal .report-row .label{color:#8892A6;}
+.report-modal .report-row .value{color:#F39C12;font-weight:700;}
+.report-modal .report-conclusion{margin-top:20px;padding:16px;background:rgba(243,156,18,.08);border-radius:12px;border:1px dashed rgba(243,156,18,.3);font-size:1rem;line-height:1.9;color:#E8ECF1;text-align:justify;}
+.report-modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:#8892A6;font-size:1.5rem;cursor:pointer;}
+
+/* ===== 底部作者信息 ===== */
+.footer{text-align:center;padding:24px 16px;border-top:1px solid rgba(75,94,119,.2);margin-top:20px;}
+.footer p{font-size:.85rem;color:#8892A6;line-height:1.8;}
+.footer .author-line{color:#B0BEC5;font-weight:500;}
+
+/* ===== 空状态提示 ===== */
+.empty-hint{text-align:center;color:#4B5E77;font-size:1.1rem;padding:60px 20px;line-height:2;font-weight:600;}
+.empty-hint .arrow{display:inline-block;margin-top:10px;animation:bounceArrow 1.5s ease-in-out infinite;}
+@keyframes bounceArrow{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* ===== 响应式：移动端 ===== */
+@media (max-width:1023px){
+  .app{flex-direction:column;padding:16px 18px;gap:14px;max-width:100%;}
+  .left-col{width:100%;position:relative;top:0;max-height:none;padding-right:0;}
+  .right-col{width:100%;max-height:none;padding-right:0;overflow:visible;}
+  .compare-cards{flex-direction:column;}
+  .compare-card{min-height:auto;padding:16px;}
+  .action-grid{grid-template-columns:repeat(3,1fr);gap:10px;}
+  .action-btn{padding:12px 6px;font-size:.85rem;}
+  .action-btn .emoji{font-size:1.5rem;}
+  .science-drawer-toggle{display:none;}
+  .report-fab{width:64px;height:64px;right:16px;bottom:16px;}
+  .report-fab .fab-icon{font-size:1.4rem;}
+  .report-fab .fab-text{font-size:.6rem;}
+  .header h1{font-size:1.8rem;}
+  .header .subtitle{font-size:.8rem;}
+  .timeline-node .circle{width:36px;height:36px;font-size:18px;}
+  .timeline-node .label{font-size:.9rem;}
+  .timeline::before,.timeline-progress{top:16px;}
+  .timeline::before{left:16px;right:16px;}
+  .timeline-progress{left:16px;}
+  .glass{padding:16px;}
+  .compare-card .card-title{font-size:1.1rem;}
+  .compare-card .card-body{font-size:.95rem;line-height:1.9;}
+  .compare-card .card-quote{font-size:.9rem;}
+  .quiz-question{font-size:1rem;}
+  .quiz-option{padding:12px 14px;font-size:.95rem;}
+  .report-modal{padding:24px 20px;}
+  .report-modal h2{font-size:1.3rem;}
+}
+
+@media (max-width:1023px){
+  .extended-read{display:none;}
+}
+
+/* ===== 阶段专属交互容器 ===== */
+.stage-interaction{margin-top:20px;padding:24px;min-height:200px;}
+.stage-interaction .interaction-hint{font-size:.9rem;color:#8892A6;margin-bottom:16px;text-align:center;}
+.stage-interaction .interaction-result{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem;font-weight:600;text-align:center;min-height:40px;transition:all .3s;}
+.stage-interaction .result-good{background:rgba(46,204,113,.12);color:#2ECC71;border:1px solid rgba(46,204,113,.3);}
+.stage-interaction .result-bad{background:rgba(231,76,60,.12);color:#F5B7B1;border:1px solid rgba(231,76,60,.3);}
+.stage-interaction .result-info{background:rgba(243,156,18,.12);color:#F5CBA7;border:1px solid rgba(243,156,18,.3);}
+
+/* 边框闪烁效果 */
+.compare-card.flash-border{animation:flashBorderRed .6s ease-out 3;}
+.compare-card.right.flash-gold{animation:flashGoldBorder .6s ease-out 3;}
+@keyframes flashBorderRed{0%,100%{border-color:rgba(231,76,60,.4);}50%{border-color:#E74C3C;box-shadow:0 0 20px rgba(231,76,60,.6);}}
+@keyframes flashGoldBorder{0%,100%{border-color:rgba(243,156,18,.4);}50%{border-color:#F39C12;box-shadow:0 0 20px rgba(243,156,18,.6);}}
+
+/* 气泡提示 */
+.hint-bubble{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:rgba(231,76,60,.95);color:#fff;padding:12px 22px;border-radius:20px;font-size:.95rem;font-weight:600;
+  z-index:500;opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
+  box-shadow:0 4px 20px rgba(231,76,60,.4);}
+.hint-bubble.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== 胎儿期：心跳调节器 ===== */
+.fetal-heart{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.fetal-heart .heart-rate-display{font-size:1rem;color:#F39C12;font-weight:600;}
+.fetal-heart .heart-circle{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#E74C3C 40%,#C0392B 100%);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(231,76,60,.5);position:relative;}
+.fetal-heart .heart-circle::after{content:'';width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.3);}
+.fetal-heart .heart-pulse{animation:heartbeat .8s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}15%{transform:scale(1.18);}30%{transform:scale(1);}45%{transform:scale(1.1);}60%{transform:scale(1);}}
+.fetal-heart .heart-slider{width:100%;display:flex;align-items:center;gap:12px;}
+.fetal-heart .heart-slider .low-label{color:#2ECC71;font-size:.85rem;white-space:nowrap;}
+.fetal-heart .heart-slider .high-label{color:#E74C3C;font-size:.85rem;white-space:nowrap;}
+.fetal-heart .heart-slider input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:linear-gradient(90deg,#2ECC71,#F39C12,#E74C3C);outline:none;}
+.fetal-heart .heart-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #E74C3C;cursor:pointer;box-shadow:0 2px 10px rgba(231,76,60,.5);}
+
+/* ===== 婴幼儿期：依恋配对 ===== */
+.attachment-game{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.attachment-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:400px;}
+.attach-card{aspect-ratio:1;perspective:800px;cursor:pointer;}
+.attach-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;}
+.attach-card.flipped .attach-card-inner{transform:rotateY(180deg);}
+.attach-card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:700;}
+.attach-card-face.back{background:linear-gradient(145deg,#2A3550,#4B5E77);border:2px solid #5A6F8A;color:#8892A6;}
+.attach-card-face.front{background:linear-gradient(145deg,#F39C12,#E67E22);transform:rotateY(180deg);border:2px solid #F39C12;}
+.attach-card.matched .attach-card-inner{transform:rotateY(180deg);}
+.attach-card.matched .attach-card-face.front{border-color:#2ECC71;box-shadow:0 0 20px rgba(46,204,113,.5);animation:matchedGlow .6s ease-out;}
+@keyframes matchedGlow{0%{transform:rotateY(180deg) scale(1);}50%{transform:rotateY(180deg) scale(1.08);box-shadow:0 0 30px rgba(46,204,113,.8);}100%{transform:rotateY(180deg) scale(1);}}
+.attach-score{font-size:1rem;color:#F39C12;font-weight:600;}
+
+/* ===== 童年期：代谢平衡秤 ===== */
+.metabolic-scale{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.scale-container{width:280px;height:180px;position:relative;display:flex;flex-direction:column;align-items:center;}
+.scale-fulcrum{width:8px;height:40px;background:linear-gradient(180deg,#8892A6,#4B5E77);border-radius:4px;position:absolute;bottom:0;z-index:2;}
+.scale-beam{width:260px;height:6px;background:linear-gradient(90deg,#4B5E77,#8892A6,#4B5E77);border-radius:3px;position:absolute;bottom:40px;transform-origin:center center;transition:transform .6s cubic-bezier(.22,1,.36,1);}
+.scale-pan{width:70px;height:50px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(243,156,18,.3);position:absolute;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;transition:transform .6s cubic-bezier(.22,1,.36,1);}
+.scale-pan.left{left:10px;bottom:36px;}
+.scale-pan.right{right:10px;bottom:36px;}
+.scale-pointer{width:4px;height:60px;background:#F39C12;position:absolute;bottom:40px;border-radius:2px;transform-origin:bottom center;transition:transform .6s cubic-bezier(.22,1,.36,1);}
+.scale-pointer::after{content:'';width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid #F39C12;position:absolute;top:-10px;left:-4px;}
+.scale-indicator{font-size:.95rem;color:#8892A6;margin-top:8px;}
+.scale-indicator .index-val{font-weight:700;font-size:1.1rem;}
+.scale-buttons{display:flex;gap:14px;margin-top:10px;}
+.scale-btn{padding:12px 18px;border-radius:12px;border:2px solid rgba(75,94,119,.4);background:rgba(255,255,255,.05);color:#E8ECF1;font-size:1rem;cursor:pointer;font-family:inherit;transition:all .3s;display:flex;align-items:center;gap:6px;font-weight:600;}
+.scale-btn:hover{transform:scale(1.05);border-color:#F39C12;}
+.scale-btn:active{transform:scale(.95);}
+.scale-btn.food{border-color:rgba(231,76,60,.4);}
+.scale-btn.food:hover{border-color:#E74C3C;background:rgba(231,76,60,.1);}
+.scale-btn.exercise{border-color:rgba(46,204,113,.4);}
+.scale-btn.exercise:hover{border-color:#2ECC71;background:rgba(46,204,113,.1);}
+
+/* ===== 青春期：冲动刹车挑战 ===== */
+.impulse-game{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.traffic-light{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;cursor:pointer;user-select:none;transition:all .3s;border:4px solid rgba(255,255,255,.1);box-shadow:0 0 30px currentColor;}
+.traffic-light.green{background:#2ECC71;color:#2ECC71;box-shadow:0 0 40px #2ECC71;}
+.traffic-light.yellow{background:#F39C12;color:#F39C12;box-shadow:0 0 40px #F39C12;}
+.traffic-light.red{background:#E74C3C;color:#E74C3C;box-shadow:0 0 40px #E74C3C;animation:pulseRed .5s ease-in-out infinite;}
+@keyframes pulseRed{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.traffic-light .light-icon{font-size:3rem;}
+.game-info{display:flex;gap:16px;font-size:1rem;color:#8892A6;}
+.game-info .score-item{color:#F39C12;font-weight:700;}
+.game-info .round-item{color:#8892A6;}
+.game-feedback{min-height:30px;font-size:1rem;font-weight:600;text-align:center;}
+.game-feedback.success{color:#2ECC71;}
+.game-feedback.fail{color:#E74C3C;}
+.game-start-btn{padding:12px 28px;border-radius:24px;background:linear-gradient(135deg,#F39C12,#E67E22);color:#0B132B;border:none;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s;}
+.game-start-btn:hover{transform:scale(1.05);}
+
+/* ===== 成年期：端粒磨损模拟器 ===== */
+.telomere-sim{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.telomere-visual{width:240px;height:60px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;}
+.telomere-chromosome{display:flex;align-items:center;gap:4px;}
+.telomere-dna{width:100px;height:4px;background:linear-gradient(90deg,#4B5E77,#8892A6,#4B5E77);border-radius:2px;}
+.telomere-cap{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#F39C12,#E67E22);box-shadow:0 0 12px rgba(243,156,18,.6);transition:width .5s,background .5s,box-shadow .5s;}
+.telomere-cap.shortened{background:radial-gradient(circle,#8892A6,#4B5E77);box-shadow:none;width:8px;}
+.telomere-info{font-size:.95rem;color:#8892A6;text-align:center;}
+.telomere-info .telomere-pct{font-weight:700;font-size:1.2rem;color:#F39C12;}
+.telomere-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.telomere-btn{padding:10px 14px;border-radius:10px;border:2px solid rgba(75,94,119,.4);background:rgba(255,255,255,.05);color:#E8ECF1;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .3s;display:flex;align-items:center;gap:6px;font-weight:600;}
+.telomere-btn:hover{transform:scale(1.05);}
+.telomere-btn.stress{border-color:rgba(231,76,60,.5);}
+.telomere-btn.stress:hover{background:rgba(231,76,60,.15);border-color:#E74C3C;}
+.telomere-btn.protect{border-color:rgba(46,204,113,.5);}
+.telomere-btn.protect:hover{background:rgba(46,204,113,.15);border-color:#2ECC71;}
+.telomere-timer{font-size:1.1rem;font-weight:700;color:#F39C12;}
+.telomere-timer.warning{color:#E74C3C;}
+.telomere-timer.danger{animation:pulseRed .5s ease-in-out infinite;color:#E74C3C;}
+.stress-popup{position:absolute;top:-10px;right:10px;background:rgba(231,76,60,.9);color:#fff;padding:6px 12px;border-radius:12px;font-size:.85rem;font-weight:600;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{0%{opacity:0;transform:scale(.5);}100%{opacity:1;transform:scale(1);}}
+
+/* ===== 老年期：生命传承拼图 ===== */
+.puzzle-game{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.puzzle-board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:320px;aspect-ratio:1;border:2px solid rgba(243,156,18,.3);border-radius:12px;padding:4px;background:rgba(0,0,0,.2);}
+.puzzle-piece{background:linear-gradient(145deg,#F39C12,#7B2D8E);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#fff;cursor:pointer;transition:all .3s;user-select:none;position:relative;overflow:hidden;}
+.puzzle-piece::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),transparent 60%);}
+.puzzle-piece.selected{transform:scale(.92);box-shadow:0 0 15px rgba(243,156,18,.8);z-index:2;border:2px solid #F39C12;}
+.puzzle-piece.correct{border-color:#2ECC71;box-shadow:0 0 10px rgba(46,204,113,.5);}
+.puzzle-piece .tree-icon{font-size:1.3rem;}
+.puzzle-complete{font-size:1.1rem;font-weight:700;color:#2ECC71;text-align:center;padding:14px;}
+.puzzle-message{font-size:.95rem;color:#8892A6;text-align:center;min-height:24px;}
+
+/* ===== 新增交互组件样式 ===== */
+.brake-btn{padding:14px 32px;border-radius:24px;background:linear-gradient(135deg,#ff4757,#c0392b);color:#fff;border:none;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;box-shadow:0 4px 15px rgba(255,71,87,.4);}
+.brake-btn:hover:not(:disabled){transform:scale(1.06);box-shadow:0 6px 20px rgba(255,71,87,.55);}
+.brake-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+.traffic-round-info{font-size:1.05rem;font-weight:600;color:#ff4757;}
+.traffic-label{font-size:1rem;color:#8892A6;min-height:24px;text-align:center;}
+.traffic-stats{display:flex;gap:24px;font-size:1rem;color:#8892A6;}
+.traffic-stats span{font-weight:700;color:#fff;}
+
+.tel-chromosome{display:flex;align-items:center;gap:0;width:260px;padding:16px;border-radius:16px;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.08);transition:transform .2s;}
+.tel-end{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff6b6b,#ee5a6f);box-shadow:0 0 15px rgba(255,107,107,.5);}
+.tel-body{flex:1;height:14px;border-radius:7px;background:linear-gradient(90deg,#667eea,#764ba2);transition:background .5s;}
+.tel-info{display:flex;gap:28px;font-size:1rem;color:#8892A6;}
+.tel-info span{font-weight:700;color:#fff;}
+.tel-buttons{display:flex;gap:14px;}
+.tel-btn{padding:10px 22px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.15);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .25s;}
+.tel-btn.stress:hover{background:rgba(231,76,60,.2);border-color:#E74C3C;}
+.tel-btn.protect:hover{background:rgba(46,204,113,.2);border-color:#2ECC71;}
+.tel-hint{font-size:.85rem;color:#8892A6;text-align:center;}
+
+.puzzle-header{font-size:1rem;color:#8892A6;}
+.puzzle-header span{font-weight:700;color:#F39C12;}
+.puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:300px;aspect-ratio:1;}
+.puzzle-cell{border-radius:10px;background:linear-gradient(145deg,#F39C12,#7B2D8E);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:all .25s;user-select:none;border:2px solid transparent;}
+.puzzle-cell:hover{transform:scale(1.06);}
+.puzzle-cell.selected{transform:scale(.9);box-shadow:0 0 18px rgba(243,156,18,.9);border-color:#fff;z-index:2;}
+
+.slider-intro{font-size:.82rem;color:#8892A6;line-height:1.5;margin-bottom:10px;padding:8px 10px;border-radius:8px;background:rgba(75,94,119,.1);border-left:3px solid #5A6F8A;}
+.puzzle-preview{width:100%;max-width:180px;aspect-ratio:1;margin:0 auto 12px;border-radius:10px;border:2px solid rgba(243,156,18,.3);background-size:100% 100%;background-repeat:no-repeat;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.3);}
+.puzzle-preview-hint{cursor:pointer;color:#5A6F8A;font-size:.85rem;text-decoration:underline;}
+.restart-btn{padding:12px 28px;border-radius:24px;background:linear-gradient(135deg,#F39C12,#E67E22);color:#0B132B;border:none;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;box-shadow:0 4px 12px rgba(243,156,18,.4);}
+.restart-btn:hover{transform:scale(1.05);}
+.pan-icon{font-size:1.4rem;}
+.pan-label{font-size:.65rem;color:#8892A6;margin-top:2px;text-align:center;}
+
+/* ===== 彩纸特效 ===== */
+.confetti{position:fixed;width:10px;height:10px;pointer-events:none;z-index:999;animation:confettiFall 2s linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* ===== 移动端适配 ===== */
+@media (max-width:1023px){
+  .fetal-heart .heart-slider{gap:8px;}
+  .attachment-cards{max-width:340px;gap:8px;}
+  .attach-card-face{font-size:2.2rem;}
+  .scale-container{width:240px;}
+  .scale-beam{width:220px;}
+  .scale-pan{width:60px;font-size:1.2rem;}
+  .traffic-light{width:100px;height:100px;}
+  .tel-chromosome{width:220px;}
+  .tel-end{width:28px;height:28px;}
+  .puzzle-grid{max-width:260px;}
+  .puzzle-cell{font-size:1.4rem;}
+  .brake-btn{padding:12px 24px;font-size:.95rem;}
+  .stage-interaction{padding:16px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- PC专属：科学背景抽屉 -->
+<button class="science-drawer-toggle" id="drawerToggle">📖 科学背景</button>
+<div class="science-overlay" id="scienceOverlay"></div>
+<aside class="science-drawer" id="scienceDrawer">
+  <button class="science-drawer-close" id="drawerClose">✕</button>
+  <h2>生命早期1000天：健康轨迹的关键窗口期</h2>
+  <p>生命早期1000天（从受孕到2岁）是世界卫生组织公认的个体健康轨迹关键窗口期。这一时期的环境信号——包括营养供给、照护质量、化学暴露和心理应激——通过表观遗传修饰（DNA甲基化、组蛋白修饰、非编码RNA调控）和发育程序化机制，重塑个体的代谢、免疫和神经内分泌系统，影响远至老年期的疾病风险。</p>
+  <p>然而，这种程序化并非不可逆。回应性照护、母乳喂养、营养优化和家庭支持等健康促进手段，通过"表观遗传再编程"和"神经可塑性修复"两条核心通路，可在一定程度上逆转或缓冲早期应激的负面效应。</p>
+  <p>本作品以生命历程视角，系统呈现应激与健康促进在六个关键阶段的动态博弈，旨在提升公众对"早投资、早干预"的认知，推动从"治疗疾病"向"塑造健康"的观念转变。</p>
+</aside>
+
+<div class="app">
+  <!-- 左侧栏 -->
+  <aside class="left-col">
+    <!-- 顶部标题 -->
+    <div class="header">
+      <h1>一生的回响：应激改写生命的6个关键时刻</h1>
+      <p class="subtitle">河北省生命早期健康促进重点实验室2026年科普大赛参赛作品</p>
+    </div>
+
+    <!-- 核心交互：时间轴 -->
+    <div class="glass timeline-wrap">
+      <div class="timeline" id="timeline">
+        <!-- 节点由 JS 渲染 -->
+      </div>
+      <div class="timeline-progress" id="timelineProgress" style="width:0%;left:20px;"></div>
+    </div>
+
+    <!-- 动态影响计 -->
+    <div class="glass impact-meter">
+      <div class="stage-badge" id="stageBadge">请选择生命阶段</div>
+      <div class="meter-label">
+        <span>应激累积影响度</span>
+        <span class="meter-value" id="meterValue">0%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar" style="background:linear-gradient(90deg,#2ECC71,#F39C12);"></div>
+      </div>
+    </div>
+
+    <!-- 互动1：滑块 -->
+    <div class="glass slider-section">
+      <h3>🧠 阶段自测：您的应激水平</h3><p class="slider-intro">📋 拖动滑块评估您当前阶段的应激感受。这不是诊断工具，而是帮助您觉察应激对身体的影响——每个生命阶段的应激都会在相应的器官留下“记忆”，了解它，是改善的第一步。</p>
+      <div class="slider-row">
+        <span class="slider-label low">低应激</span>
+        <input type="range" id="stressSlider" min="0" max="100" value="25">
+        <span class="slider-label high">高应激</span>
+      </div>
+      <div class="slider-score">
+        <span class="score-text">您的应激评分：</span><span class="score-num" id="scoreNum">25分</span>
+      </div>
+    </div>
+
+    <!-- 关键数据 -->
+    <div class="glass key-stats">
+      <h3>📊 阶段核心数据</h3>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item"><div class="stat-num" style="color:#2ECC71">28%</div><div class="stat-label">正念干预提升情绪调节评分</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:#F39C12">42%</div><div class="stat-label">回应性照护降低应激反应</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:#E74C3C">2.5×</div><div class="stat-label">忽视个体青春期抑郁风险</div></div>
+      </div>
+    </div>
+
+    <!-- 干预要点 -->
+    <div class="glass key-insights">
+      <h3>🎯 当前阶段干预要点</h3>
+      <ul class="insight-list" id="insightList">
+        <li><span class="insight-icon">🧘</span><span class="insight-text">孕期正念冥想，降低母体皮质醇水平</span></li>
+        <li><span class="insight-icon">🤱</span><span class="insight-text">父亲积极陪伴，分担家务与情感支持</span></li>
+        <li><span class="insight-icon">🌿</span><span class="insight-text">避免有毒环境化学物暴露（BPA、重金属）</span></li>
+      </ul>
+    </div>
+
+    <!-- 1000天示意 -->
+    <div class="glass days-visual">
+      <h3>🏆 生命早期1000天</h3>
+      <div class="days-bar">
+        <div class="days-segment preg" id="segPreg">280天</div>
+        <div class="days-segment infant" id="segInfant">720天</div>
+      </div>
+      <div class="days-hint">从<strong>受孕</strong>到2岁是健康轨迹关键窗口期<br>每一个选择都在塑造未来</div>
+    </div>
+  </aside>
+
+  <!-- 右侧栏 -->
+  <main class="right-col">
+    <!-- 左右对比卡 -->
+    <div id="cardsContainer">
+      <div class="glass empty-hint" id="emptyHint">
+        👆 请点击左侧时间轴上的节点<br>探索生命关键期的应激影响与健康护盾
+        <div class="arrow">▼</div>
+      </div>
+      <div class="compare-cards" id="compareCards" style="display:none;"></div>
+    </div>
+
+    <!-- 阶段专属微交互 -->
+    <div class="glass stage-interaction" id="stageInteraction" style="display:none;"></div>
+
+    <!-- 互动2：健康行动选择器 -->
+    <div class="glass action-selector">
+      <h3>🛡️ 选择您正在践行的健康促进行动</h3>
+      <div class="action-grid" id="actionGrid">
+        <button class="action-btn" data-action="meditation"><span class="emoji">🧘</span><span>正念冥想</span></button>
+        <button class="action-btn" data-action="breastfeed"><span class="emoji">🤱</span><span>母乳喂养</span></button>
+        <button class="action-btn" data-action="interaction"><span class="emoji">👨‍👦</span><span>亲子互动</span></button>
+        <button class="action-btn" data-action="exercise"><span class="emoji">🏃</span><span>规律运动</span></button>
+        <button class="action-btn" data-action="nutrition"><span class="emoji">🥗</span><span>均衡膳食</span></button>
+        <button class="action-btn" data-action="checkup"><span class="emoji">💊</span><span>定期体检</span></button>
+      </div>
+      <div class="action-summary" id="actionSummary">
+        您已选择 <strong id="selectedCount">0</strong> 项健康促进行动，可缓冲约 <strong id="bufferedPct">0</strong>% 的应激损害
+      </div>
+    </div>
+
+    <!-- 互动3：问答 -->
+    <div class="glass quiz-section">
+      <h3>🧠 应激知识闯关</h3>
+      <div class="quiz-card" id="quizCard">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </div>
+
+    <!-- PC专属：延伸阅读 -->
+    <div class="glass extended-read">
+      <h3>📖 延伸阅读 · 关键数据</h3>
+      <ul>
+        <li>全球约20%的疾病负担与生命早期不良经历相关（WHO, 2021）</li>
+        <li>回应性照护可将高危婴幼儿的应激反应降低42%（Lancet, 2020）</li>
+        <li>孕期正念干预使后代行为问题发生率下降31%（JAMA Pediatr, 2022）</li>
+      </ul>
+    </div>
+
+    <!-- 底部作者信息 -->
+    <div class="footer">
+      <p class="author-line">作者：曹嘉欣 　单位：基础医学院</p>
+      <p>河北省生命早期健康促进重点实验室　2026年科普大赛参赛作品</p>
+      <p style="color:#F39C12;margin-top:8px;font-weight:600;">互动设计：6个生命阶段专属体验 | 滑动/点击/配对/挑战/模拟/拼图</p>
+    </div>
+  </main>
+</div>
+
+<!-- 互动4：报告弹窗 -->
+<button class="report-fab" id="reportFab">
+  <span class="fab-icon">📊</span>
+  <span class="fab-text">生成报告</span>
+</button>
+<div class="report-modal-overlay" id="reportModal">
+  <div class="report-modal">
+    <button class="report-modal-close" id="reportClose">✕</button>
+    <h2>📊 我的生命健康报告</h2>
+    <div class="report-row"><span class="label">当前关注阶段</span><span class="value" id="reportStage">未选择</span></div>
+    <div class="report-row"><span class="label">应激自评分</span><span class="value" id="reportScore">25分</span></div>
+    <div class="report-row"><span class="label">选择健康行动数</span><span class="value" id="reportActions">0 项</span></div>
+    <div class="report-row"><span class="label">缓冲效果预估</span><span class="value" id="reportBuffer">0%</span></div>
+    <div class="report-conclusion" id="reportConclusion">请先选择一个生命阶段并完成健康行动选择，以生成您的个性化健康报告。</div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== 数据定义 ===== */
+const stages = [
+  {id:'fetal',name:'胎儿期',progress:25,
+   progressColor:'linear-gradient(90deg,#2ECC71,#F1C40F)',
+   valueColor:'#F1C40F',
+   left:{title:'母体应激的"生理印记"',
+    body:'孕期母亲长期处于心理压力、焦虑或抑郁状态时，体内皮质醇水平持续升高。皮质醇作为糖皮质激素，可自由穿过胎盘屏障，直接作用于胎儿发育中的大脑，尤其是海马体和前额叶区域。研究发现，孕期高应激水平会改变胎儿下丘脑-垂体-肾上腺（HPA）轴的基因表达调控，通过DNA甲基化等表观遗传修饰，使胎儿的应激反应系统"调定点"被永久上调。这种程序化改变的直接后果是：胎儿出生后面对日常压力时，皮质醇分泌阈值更低、释放量更大，表现为更易哭闹、睡眠节律紊乱、注意力调节困难。长期追踪研究显示，这类儿童在学龄期出现焦虑障碍和冲动控制问题的风险显著升高。此外，高应激还与早产、低出生体重、胎儿宫内生长受限等不良出生结局密切相关。',
+    quote:'糖皮质激素过载→表观遗传重编程→HPA轴调定点上移→终身应激反应阈值降低。'},
+   right:{title:'孕期正念与父亲陪伴的"保护伞"',
+    body:'孕期健康促进的核心在于降低母体应激水平，而效果最明确的两种手段是正念冥想训练和伴侣的情感支持。正念冥想通过激活前额叶调控功能，抑制杏仁核过度反应，显著降低母体血浆皮质醇浓度，同时增加催产素和血清素水平，为胎儿创造安稳的宫内化学环境。父亲积极参与孕期陪伴（如陪同产检、参与胎教对话、分担家务），不仅直接减轻母亲心理负荷，还能通过促进夫妻关系间接改善母亲情绪。大规模前瞻性队列研究表明，接受系统性孕期正念干预的母亲，其子女在2岁时的情绪调节能力评分比对照组高出约28%，行为问题发生率下降约三分之一。',
+    quote:'催产素释放→抑制母体应激反应→促进胎儿安全感神经回路发育→形成稳定的情绪调节基础。'}},
+  {id:'infancy',name:'婴幼儿期',progress:40,
+   progressColor:'linear-gradient(90deg,#F1C40F,#F39C12)',
+   valueColor:'#F39C12',
+   left:{title:'早期忽视与分离的"表观遗传伤痕"',
+    body:'0-3岁是大脑突触修剪和神经连接发育最迅猛的"关键窗口期"。此阶段若经历长期忽视（如情感冷漠、缺乏回应性互动）或反复分离创伤（如与主要照护者被迫分开），会通过表观遗传机制在分子层面留下持久印记。最具代表性的是NR3C1基因——编码糖皮质激素受体的关键基因——其启动子区域的高甲基化会降低该基因的表达效率，导致海马体内受体数量不足。受体数量不足的直接后果是：当压力来临时，皮质醇无法被有效"刹车"终止，反馈抑制回路失效，导致应激反应持续放大。行为层面上，这类婴幼儿常表现为过度警觉、社交退缩或矛盾型依恋。纵向追踪显示，早期忽视的个体在青春期出现重度抑郁症的风险是正常对照组的2.5倍。',
+    quote:'DNA甲基化异常→NR3C1基因表达下调→海马糖皮质激素受体减少→皮质醇负反馈失灵。'},
+   right:{title:'回应性照护与母乳喂养的"再编程力量"',
+    body:'回应性照护是指照护者能够敏锐识别婴幼儿发出的信号（如哭闹、目光注视），并在短时间内给予恰当、温暖的回应。这种互动模式能激活婴幼儿体内的催产素系统和奖赏通路（多巴胺能通路），促进前额叶-边缘系统之间的健康连接，为情绪调节打下坚实神经基础。母乳喂养不仅提供最优营养，更是一种强大的"应激缓冲器"——母乳中的表皮生长因子、皮质醇降低因子和多种免疫活性成分，能直接调节新生儿肠道菌群-肠-脑轴，降低炎症水平。大规模荟萃分析显示，接受高质量回应性照护的高危婴幼儿，其2岁时的应激反应强度（以唾液皮质醇曲线下面积衡量）比对照组降低约42%。',
+    quote:'亲代回应行为→组蛋白乙酰化修饰逆转→催产素系统增强→关键期神经突触适应性修剪。'}},
+  {id:'childhood',name:'童年期',progress:55,
+   progressColor:'linear-gradient(90deg,#F39C12,#E67E22)',
+   valueColor:'#E67E22',
+   left:{title:'代谢程序化与环境毒素的"双重打击"',
+    body:'童年期是代谢系统"定型"的关键阶段。营养应激在此阶段表现为两种极端：一是长期营养过剩（高糖高脂饮食），通过激活mTOR营养传感通路，促使前脂肪细胞过度分化并提前充脂，导致脂肪细胞总数超标，奠定终身肥胖体质；二是微量营养素缺乏（如铁、锌、维生素D），干扰线粒体能量代谢效率，降低基础代谢率，形成"节俭表型"。与此同时，环境化学应激物——如双酚A（BPA）、邻苯二甲酸盐和重金属（铅、汞）——通过干扰内分泌系统（尤其是甲状腺激素信号通路），协同加剧代谢紊乱。流行病学证据显示，童年期BPA高暴露组的儿童在10岁时患中心性肥胖的概率是低暴露组的1.8倍。',
+    quote:'代谢传感器mTOR/AMPK失调→脂肪细胞分化提前→瘦素抵抗建立→代谢基准线永久重置。'},
+   right:{title:'亲子互动与均衡膳食的"代谢校准"',
+    body:'童年期的健康促进需要"行为"与"营养"双管齐下。亲子互动方面，具有结构性和情感温度的家庭共同进餐、户外游戏活动，不仅直接增加能量消耗，更重要的是通过调节昼夜节律和降低慢性炎症水平（IL-6、TNF-α下调），改善胰岛素敏感性和葡萄糖稳态。均衡膳食干预的核心在于"纠正而非限制"——强调全谷物、优质蛋白、深色蔬菜和健康脂肪（如Omega-3）的足量摄入，同时减少添加糖和反式脂肪酸。随机对照试验证实，为期6个月的家庭膳食结构优化项目，可使超重儿童的HOMA-IR（胰岛素抵抗指数）平均下降0.8个单位，脂肪肝指数显著降低。',
+    quote:'营养传感通路mTOR调节→表观代谢组重编程→脂肪细胞凋亡-分化再平衡→疾病风险轨迹转向。'}},
+  {id:'adolescence',name:'青春期',progress:70,
+   progressColor:'linear-gradient(90deg,#E67E22,#E74C3C)',
+   valueColor:'#E74C3C',
+   left:{title:'累积应激的"前额叶风暴"',
+    body:'青春期是大脑前额叶（负责高级认知功能、冲动控制和长期规划）发育最晚成熟的区域，直到20-25岁才完成髓鞘化。早期累积的应激经历（产前压力+童年忽视+代谢紊乱）在这一阶段产生"汇聚效应"——长期高皮质醇背景导致前额叶多巴胺系统功能失调，表现为奖赏-惩罚评估失衡：对即刻奖励过度敏感，对远期惩罚反应迟钝。行为表现上包括冲动决策增多、冒险行为上升、情绪调节困难加剧。神经影像学研究显示，高早期应激负荷的青少年的前额叶灰质体积比低负荷组平均小约6%-8%，且背外侧前额叶任务激活水平显著降低。',
+    quote:'多巴胺D1/D2受体表达异常→奖赏-惩罚评估环路失衡→前额叶树突棘密度降低。'},
+   right:{title:'规律运动与心理支持的"大脑重塑"',
+    body:'青春期健康促进的重点在于提供"结构性缓冲"——既要有生理层面的规律运动，也要有心理层面的支持性环境。规律有氧运动（每周至少3次，每次30分钟以上）通过上调脑源性神经营养因子（BDNF）表达，促进海马体神经发生和前额叶树突分支增加，直接增强执行功能。心理支持方面，家庭中的情感安全感和学校中的归属感是最关键的两个场域。导师型关系的存在，能为青少年提供"安全基地"效应，降低其HPA轴的基线活性。干预研究数据表明，为期12周的学校团体运动+心理韧性训练项目，可使青少年风险行为倾向降低35%，压力任务下的皮质醇反应峰值降低约30%。',
+    quote:'BDNF-mTORC1通路激活→海马神经发生增强→前额叶树突重塑→执行功能网络效率提升。'}},
+  {id:'adulthood',name:'成年期',progress:85,
+   progressColor:'linear-gradient(90deg,#E74C3C,#C0392B)',
+   valueColor:'#C0392B',
+   left:{title:'早期编程的"慢病兑现"',
+    body:'进入成年期后，生命早期被"程序化"的代谢和应激系统开始以慢性疾病的形式全面兑现。高血压、2型糖尿病、抑郁症、自身免疫性疾病的风险显著升高，其共同底层机制是端粒加速缩短——端粒作为染色体末端的保护帽，反映细胞衰老速度。早期高应激暴露通过氧化应激和慢性炎症通路加速端粒磨损，使生物学年龄比实际年龄更大。大规模纵向出生队列研究显示，在控制成年期生活方式后，童年期逆境累积评分每增加1个单位，中年期代谢综合征的发病风险增加约22%。早期应激还通过改变肠道菌群组成，持续影响成年期的免疫稳态。',
+    quote:'端粒酶活性抑制→氧化应激累积→p53/p21通路激活→细胞衰老提前启动→多系统慢病共病。'},
+   right:{title:'持续健康行为干预的"端粒保护"',
+    body:'成年期健康促进的核心策略是"延缓而非逆转"——虽然无法改写既有的早期程序化，但持续的健康行为可显著减缓其负面效应的释放速度。热量限制（限时进食和抗炎饮食）通过激活NAD+补救途径和SIRT1去乙酰化酶，增强线粒体生物发生和DNA修复能力，对抗氧化应激带来的端粒损耗。睡眠质量和压力管理同样关键——深度睡眠是大脑清除代谢废物的唯一窗口；正念练习和社交联结则通过降低交感神经张力保护心血管。前瞻性随访数据表明，坚持综合健康行为方案的成年人，其10年内端粒缩短速率比对照组减缓约40%，早期应激相关健康指标改善约25%。',
+    quote:'NAD+补救途径激活→SIRT1去乙酰化→线粒体生物发生增强→端粒磨损速率减缓。'}},
+  {id:'elderly',name:'老年期',progress:95,
+   progressColor:'linear-gradient(90deg,#C0392B,#7B2D8E)',
+   valueColor:'#7B2D8E',
+   left:{title:'应激的代际传递与整体衰老',
+    body:'老年期是早期应激效应的"终点展示"——同时也是跨代传递的"启动器"。累积一生应激负荷的个体，在老年期表现为多系统功能下降：认知衰退加速（尤其是情景记忆和执行功能）、肌肉减少症提前、免疫衰老（免疫细胞多样性降低）以及多种慢性病共病格局。更关键的是，累积应激导致的生殖细胞（精子和卵母细胞）表观遗传修饰改变，可能通过跨代遗传机制影响下一代甚至下两代的应激基线水平。动物模型研究发现，经历早期分离的雄性小鼠，其后代即使在正常环境中抚养，仍表现出相似的高焦虑表型。人类队列研究也证实，其认知功能下降速率显著加快，与晚年生活质量各维度呈显著负相关。',
+    quote:'跨代表观遗传印记→生殖细胞DNA甲基化模式保留→后代应激基线升高→生命周期闭合形成循环。'},
+   right:{title:'打破循环的积极老龄应对',
+    body:'老年期的健康促进虽然已无法扭转早期的生理编程，但依然可以通过"积极老龄化"策略显著改善生活质量和功能状态。体力活动（尤其是抗阻训练和平衡训练）可以延缓肌肉流失和认知衰退；持续的认知刺激（学习新技能、社交参与）通过激活"认知储备"机制，延缓神经退行性疾病的临床表现。更为深远的意义在于——通过在老年期保持积极健康的态度和行为，个体不仅在延长自己的健康寿命，更是在为后代树立健康规范，打破应激代际传递的恶性循环。研究数据显示，参与综合老龄化健康项目的老年人，其3年随访期间全因死亡率降低约18%，子女的健康行为采纳率高出近一倍。',
+    quote:'积极老龄化的表观遗传漂变→炎症因子下调→健康跨度延长→打破跨代循环→生命闭环正向终结。'}}
+];
+
+const stageExtras = {
+  fetal:{
+    stats:[
+      {num:'28%',label:'正念干预提升情绪调节评分',color:'#2ECC71'},
+      {num:'33%',label:'行为问题发生率下降',color:'#F39C12'},
+      {num:'2×',label:'高应激儿童焦虑障碍风险',color:'#E74C3C'}
+    ],
+    insights:[
+      {icon:'🧘',text:'孕期正念冥想，降低母体皮质醇水平'},
+      {icon:'👨',text:'父亲积极陪伴，分担产检与家务'},
+      {icon:'🌿',text:'避免有毒环境化学物暴露'}
+    ]
+  },
+  infancy:{
+    stats:[
+      {num:'42%',label:'回应性照护降低应激反应',color:'#2ECC71'},
+      {num:'2.5×',label:'忽视个体青春期抑郁风险',color:'#E74C3C'},
+      {num:'0-3岁',label:'大脑突触发育关键窗口期',color:'#F39C12'}
+    ],
+    insights:[
+      {icon:'🤱',text:'母乳喂养，提供应激缓冲因子'},
+      {icon:'👂',text:'及时回应哭闹，建立安全依恋'},
+      {icon:'🏠',text:'减少频繁分离，提供稳定照护'}
+    ]
+  },
+  childhood:{
+    stats:[
+      {num:'1.8×',label:'BPA高暴露组中心性肥胖风险',color:'#E74C3C'},
+      {num:'0.8',label:'HOMA-IR胰岛素抵抗指数下降',color:'#2ECC71'},
+      {num:'6月',label:'家庭膳食干预显效周期',color:'#F39C12'}
+    ],
+    insights:[
+      {icon:'🍎',text:'全谷物优质蛋白，纠正营养失衡'},
+      {icon:'🚫',text:'减少BPA/塑化剂暴露'},
+      {icon:'⚽',text:'户外游戏，增加能量消耗'}
+    ]
+  },
+  adolescence:{
+    stats:[
+      {num:'35%',label:'团体运动降低风险行为倾向',color:'#2ECC71'},
+      {num:'30%',label:'压力任务皮质醇峰值降低',color:'#F39C12'},
+      {num:'20-25岁',label:'前额叶完成髓鞘化',color:'#8892A6'}
+    ],
+    insights:[
+      {icon:'🏃',text:'每周3次30分钟以上有氧运动'},
+      {icon:'🏫',text:'学校归属感与导师型关系'},
+      {icon:'💬',text:'家庭情感安全感与沟通'}
+    ]
+  },
+  adulthood:{
+    stats:[
+      {num:'22%',label:'逆境评分每+1代谢综合征风险',color:'#E74C3C'},
+      {num:'40%',label:'端粒缩短速率减缓',color:'#2ECC71'},
+      {num:'25%',label:'早期应激相关指标改善',color:'#F39C12'}
+    ],
+    insights:[
+      {icon:'⏰',text:'限时进食与抗炎饮食'},
+      {icon:'😴',text:'保证深度睡眠，清除代谢废物'},
+      {icon:'🧘',text:'正念练习与社交联结减压'}
+    ]
+  },
+  elderly:{
+    stats:[
+      {num:'18%',label:'老龄化项目降低全因死亡率',color:'#2ECC71'},
+      {num:'2×',label:'子女健康行为采纳率提升',color:'#F39C12'},
+      {num:'3代',label:'应激效应可跨代传递',color:'#E74C3C'}
+    ],
+    insights:[
+      {icon:'🏋️',text:'抗阻与平衡训练，延缓肌肉流失'},
+      {icon:'📚',text:'持续学习社交，激活认知储备'},
+      {icon:'❤️',text:'积极心态，为后代树立健康规范'}
+    ]
+  }
+};
+
+const quizBank = [
+  {q:'孕期高压力主要通过哪种激素影响胎儿大脑？',opts:['多巴胺','皮质醇','胰岛素'],answer:1,
+   exp:'皮质醇可穿过胎盘屏障，重置胎儿HPA轴调定点。'},
+  {q:'早期忽视通过哪种机制影响后代？',opts:['基因突变','表观遗传修饰','染色体畸变'],answer:1,
+   exp:'DNA甲基化异常改变NR3C1基因表达。'},
+  {q:'哪种照护方式能最有效缓冲婴幼儿应激？',opts:['回应性照护','严格作息','早期教育'],answer:0,
+   exp:'及时回应激活催产素系统，降低皮质醇反应。'},
+  {q:'双酚A（BPA）属于哪类应激源？',opts:['心理应激','环境化学物','营养应激'],answer:1,
+   exp:'BPA干扰内分泌信号，协同加剧代谢紊乱。'},
+  {q:'代谢程序化主要发生在哪个阶段？',opts:['胚胎期','青春期','老年期'],answer:0,
+   exp:'此阶段脂肪细胞分化可塑性最强，易被环境信号锁定。'},
+  {q:'哪项能延缓端粒缩短？',opts:['慢性压力','规律运动','高糖饮食'],answer:1,
+   exp:'运动激活NAD+补救途径，保护端粒长度。'}
+];
+
+/* ===== 核心交互：时间轴 ===== */
+const emojiIcons = ['🤰','🍼','🎒','🧑','👨','👴'];
+const timelineEl = document.getElementById('timeline');
+let activeStageIdx = -1;
+
+stages.forEach((stage, idx) => {
+  const node = document.createElement('div');
+  node.className = 'timeline-node';
+  node.dataset.idx = idx;
+  node.innerHTML = `<div class="circle">${emojiIcons[idx]}</div><div class="label">${stage.name}</div>`;
+  node.addEventListener('click', () => selectStage(idx));
+  timelineEl.appendChild(node);
+});
+
+const timelineProgress = document.getElementById('timelineProgress');
+const stageBadge = document.getElementById('stageBadge');
+const meterValue = document.getElementById('meterValue');
+const progressBar = document.getElementById('progressBar');
+const emptyHint = document.getElementById('emptyHint');
+const compareCards = document.getElementById('compareCards');
+
+function selectStage(idx){
+  activeStageIdx = idx;
+  document.querySelectorAll('.timeline-node').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.timeline-node')[idx].classList.add('active');
+  const stage = stages[idx];
+  stageBadge.textContent = '当前阶段：' + stage.name;
+
+  updateTimelineProgress(idx);
+  renderCompareCards(stage);
+  syncImpactMeter();
+  renderStageExtras(stage.id);
+  renderStageInteraction(idx);
+}
+
+function updateTimelineProgress(idx){
+  const nodes = document.querySelectorAll('.timeline-node');
+  const firstRect = nodes[0].getBoundingClientRect();
+  const lastRect = nodes[idx].getBoundingClientRect();
+  const timelineRect = timelineEl.getBoundingClientRect();
+  const left = firstRect.left - timelineRect.left + 22;
+  const right = lastRect.left - timelineRect.left + 22;
+  timelineProgress.style.left = left + 'px';
+  timelineProgress.style.width = (right - left) + 'px';
+}
+
+/* ===== 渲染对比卡 ===== */
+function renderCompareCards(stage){
+  emptyHint.style.display = 'none';
+  compareCards.style.display = 'flex';
+  compareCards.classList.remove('fade-up');
+  void compareCards.offsetWidth;
+  compareCards.classList.add('fade-up');
+  compareCards.innerHTML = `
+    <div class="compare-card left">
+      <div class="card-content">
+        <div class="card-title">⚠️ 应激暗流 · ${stage.left.title}</div>
+        <div class="card-body">${stage.left.body}</div>
+        <div class="card-quote">💡 ${stage.left.quote}</div>
+      </div>
+    </div>
+    <div class="compare-card right">
+      <div class="card-content">
+        <div class="card-title">🛡️ 健康护盾 · ${stage.right.title}</div>
+        <div class="card-body">${stage.right.body}</div>
+        <div class="card-quote">✨ ${stage.right.quote}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ===== 渲染阶段额外信息 ===== */
+function renderStageExtras(stageId){
+  const extras = stageExtras[stageId];
+  if (!extras) return;
+
+  const statsGrid = document.getElementById('statsGrid');
+  statsGrid.innerHTML = extras.stats.map(s =>
+    `<div class="stat-item"><div class="stat-num" style="color:${s.color}">${s.num}</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+
+  const insightList = document.getElementById('insightList');
+  insightList.innerHTML = extras.insights.map(i =>
+    `<li><span class="insight-icon">${i.icon}</span><span class="insight-text">${i.text}</span></li>`
+  ).join('');
+}
+
+/* ===== 互动1：滑块 ===== */
+const stressSlider = document.getElementById('stressSlider');
+const scoreNum = document.getElementById('scoreNum');
+
+stressSlider.addEventListener('input', e => {
+  const val = parseInt(e.target.value);
+  scoreNum.textContent = val + '分';
+  syncImpactMeter();
+});
+
+function syncImpactMeter(){
+  let targetPct;
+  if (activeStageIdx >= 0){
+    const stage = stages[activeStageIdx];
+    const sliderVal = parseInt(stressSlider.value);
+    targetPct = Math.round((stage.progress * 0.4) + (sliderVal * 0.6));
+  } else {
+    targetPct = parseInt(stressSlider.value);
+  }
+  targetPct = Math.min(100, Math.max(0, targetPct));
+
+  let color;
+  if (targetPct <= 30) color = 'linear-gradient(90deg,#2ECC71,#F1C40F)';
+  else if (targetPct <= 55) color = 'linear-gradient(90deg,#F1C40F,#F39C12)';
+  else if (targetPct <= 75) color = 'linear-gradient(90deg,#F39C12,#E67E22)';
+  else if (targetPct <= 90) color = 'linear-gradient(90deg,#E67E22,#E74C3C)';
+  else color = 'linear-gradient(90deg,#E74C3C,#7B2D8E)';
+
+  animateNumber('meterValue', targetPct);
+  progressBar.style.background = color;
+  progressBar.style.width = targetPct + '%';
+}
+
+function animateNumber(id, target){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const start = parseInt(el.textContent) || 0;
+  const duration = 800;
+  const t0 = performance.now();
+  function step(now){
+    const t = Math.min((now - t0)/duration, 1);
+    const eased = 1 - Math.pow(1-t, 3);
+    el.textContent = Math.round(start + (target - start)*eased) + '%';
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ===== 互动2：选择器 ===== */
+const actionBtns = document.querySelectorAll('.action-btn');
+const selectedCount = document.getElementById('selectedCount');
+const bufferedPct = document.getElementById('bufferedPct');
+let selectedActions = new Set();
+
+actionBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.action;
+    if (selectedActions.has(action)){
+      selectedActions.delete(action);
+      btn.classList.remove('selected');
+    } else {
+      selectedActions.add(action);
+      btn.classList.add('selected');
+    }
+    const count = selectedActions.size;
+    const pct = count === 0 ? 0 : Math.min(95, count * 15);
+    selectedCount.textContent = count;
+    bufferedPct.textContent = pct;
+  });
+});
+
+/* ===== 互动3：问答 ===== */
+const quizCard = document.getElementById('quizCard');
+let currentQuiz = null;
+let quizAnswered = false;
+
+function loadQuiz(){
+  const q = quizBank[Math.floor(Math.random()*quizBank.length)];
+  currentQuiz = q;
+  quizAnswered = false;
+  quizCard.innerHTML = `
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((opt,i)=>`<button class="quiz-option" data-idx="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+    </div>
+    <div id="quizFeedback"></div>
+    <button class="quiz-next-btn" id="quizNext" style="display:none;">🔄 换一题</button>
+  `;
+  quizCard.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => handleQuizAnswer(parseInt(btn.dataset.idx)));
+  });
+  document.getElementById('quizNext').addEventListener('click', loadQuiz);
+}
+
+function handleQuizAnswer(idx){
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = currentQuiz;
+  const options = quizCard.querySelectorAll('.quiz-option');
+  options.forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.answer) opt.classList.add('correct');
+    else if (i === idx) opt.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  const isCorrect = idx === q.answer;
+  fb.innerHTML = `
+    <div class="quiz-explanation">
+      ${isCorrect ? '🎉 <strong style="color:#2ECC71">回答正确！</strong>' : '❌ <strong style="color:#E74C3C">回答错误。</strong>'}<br>
+      ${q.exp}
+    </div>
+    <div class="quiz-encourage">${isCorrect ? '真棒！您对应激与健康的认知已非常深入。' : '别灰心，了解就是改变的开始！'}</div>
+  `;
+  document.getElementById('quizNext').style.display = 'block';
+}
+
+loadQuiz();
+
+/* ===== 互动4：报告弹窗 ===== */
+const reportFab = document.getElementById('reportFab');
+const reportModal = document.getElementById('reportModal');
+const reportClose = document.getElementById('reportClose');
+const reportStage = document.getElementById('reportStage');
+const reportScore = document.getElementById('reportScore');
+const reportActions = document.getElementById('reportActions');
+const reportBuffer = document.getElementById('reportBuffer');
+const reportConclusion = document.getElementById('reportConclusion');
+
+reportFab.addEventListener('click', () => {
+  if (activeStageIdx >= 0){
+    const stage = stages[activeStageIdx];
+    reportStage.textContent = stage.name;
+    const score = parseInt(stressSlider.value);
+    reportScore.textContent = score + '分';
+    const count = selectedActions.size;
+    reportActions.textContent = count + ' 项';
+    const pct = count === 0 ? 0 : Math.min(95, count * 15);
+    reportBuffer.textContent = pct + '%';
+    reportConclusion.innerHTML = `您的应激评分为 <strong style="color:#F39C12">${score}</strong>，已选择 <strong style="color:#F39C12">${count}</strong> 项健康促进行动。建议重点关注 <strong style="color:#F39C12">${stage.name}</strong> 的干预策略。生命早期可塑性极强，每一份积极行动都在改写未来！`;
+  } else {
+    reportStage.textContent = '未选择';
+    const score = parseInt(stressSlider.value);
+    reportScore.textContent = score + '分';
+    const count = selectedActions.size;
+    reportActions.textContent = count + ' 项';
+    const pct = count === 0 ? 0 : Math.min(95, count * 15);
+    reportBuffer.textContent = pct + '%';
+    reportConclusion.innerHTML = '请先点击左侧时间轴选择一个生命阶段，完成后再生成更精准的个性化报告。生命早期可塑性极强，每一份积极行动都在改写未来！';
+  }
+  reportModal.classList.add('show');
+});
+
+reportClose.addEventListener('click', () => reportModal.classList.remove('show'));
+reportModal.addEventListener('click', e => {
+  if (e.target === reportModal) reportModal.classList.remove('show');
+});
+
+/* ===== PC专属：科学背景抽屉 ===== */
+const drawerToggle = document.getElementById('drawerToggle');
+const drawerClose = document.getElementById('drawerClose');
+const scienceDrawer = document.getElementById('scienceDrawer');
+const scienceOverlay = document.getElementById('scienceOverlay');
+
+drawerToggle.addEventListener('click', () => {
+  scienceDrawer.classList.add('open');
+  scienceOverlay.classList.add('show');
+});
+drawerClose.addEventListener('click', closeDrawer);
+scienceOverlay.addEventListener('click', closeDrawer);
+
+function closeDrawer(){
+  scienceDrawer.classList.remove('open');
+  scienceOverlay.classList.remove('show');
+}
+
+/* ===== 阶段专属交互：渲染入口 ===== */
+const stageInteraction = document.getElementById('stageInteraction');
+let interactionState = { timers: [], intervals: [], active: null };
+
+function clearInteractionTimers(){
+  interactionState.timers.forEach(t=>clearTimeout(t));
+  interactionState.intervals.forEach(i=>clearInterval(i));
+  interactionState.timers = [];
+  interactionState.intervals = [];
+}
+
+function addTimer(fn, delay){
+  const t = setTimeout(fn, delay);
+  interactionState.timers.push(t);
+  return t;
+}
+function addInterval(fn, delay){
+  const i = setInterval(fn, delay);
+  interactionState.intervals.push(i);
+  return i;
+}
+
+function renderStageInteraction(idx){
+  clearInteractionTimers();
+  interactionState.active = stages[idx].id;
+  stageInteraction.style.display = 'block';
+  const id = stages[idx].id;
+  if(id === 'fetal') renderFetalInteraction();
+  else if(id === 'infancy') renderInfancyInteraction();
+  else if(id === 'childhood') renderChildhoodInteraction();
+  else if(id === 'adolescence') renderAdolescenceInteraction();
+  else if(id === 'adulthood') renderAdulthoodInteraction();
+  else if(id === 'elderly') renderElderlyInteraction();
+}
+
+/* 通用反馈函数 */
+function flashLeftCard(){
+  const leftCard = document.querySelector('#compareCards .compare-card.left');
+  if(!leftCard) return;
+  leftCard.classList.remove('flash-border');
+  void leftCard.offsetWidth;
+  leftCard.classList.add('flash-border');
+  setTimeout(()=>leftCard.classList.remove('flash-border'), 2000);
+}
+function flashRightCard(){
+  const rightCard = document.querySelector('#compareCards .compare-card.right');
+  if(!rightCard) return;
+  rightCard.classList.remove('flash-gold');
+  void rightCard.offsetWidth;
+  rightCard.classList.add('flash-gold');
+  setTimeout(()=>rightCard.classList.remove('flash-gold'), 2000);
+}
+function showHintBubble(text){
+  let bubble = document.getElementById('hintBubble');
+  if(!bubble){
+    bubble = document.createElement('div');
+    bubble.id = 'hintBubble';
+    bubble.className = 'hint-bubble';
+    document.body.appendChild(bubble);
+  }
+  bubble.textContent = text;
+  requestAnimationFrame(()=>bubble.classList.add('show'));
+  addTimer(()=>bubble.classList.remove('show'), 3000);
+}
+function spawnConfetti(){
+  const colors = ['#F39C12','#E74C3C','#2ECC71','#7B2D8E','#E67E22','#F1C40F'];
+  for(let i=0;i<40;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100+'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius = Math.random()>0.5?'50%':'2px';
+    c.style.width = (6+Math.random()*8)+'px';
+    c.style.height = (6+Math.random()*8)+'px';
+    c.style.animationDelay = (Math.random()*0.5)+'s';
+    c.style.animationDuration = (1.5+Math.random()*1)+'s';
+    document.body.appendChild(c);
+    addTimer(()=>c.remove(), 2500);
+  }
+}
+
+/* ===== 阶段专属交互：胎儿期 ===== */
+function renderFetalInteraction(){
+  stageInteraction.innerHTML = `
+    <div class="interaction-hint">👆 拖动滑块模拟胎心率变化，观察应激对胎儿的实时影响</div>
+    <div class="fetal-heart">
+      <div class="heart-rate-display">当前胎心率：<span id="fetalRate">140</span> 次/分</div>
+      <div class="heart-circle heart-pulse" id="fetalHeart"></div>
+      <div class="heart-slider">
+        <span class="low-label">缓慢(100)</span>
+        <input type="range" id="fetalSlider" min="100" max="180" value="140">
+        <span class="high-label">急促(180)</span>
+      </div>
+      <div class="interaction-result" id="fetalResult">正常胎心率范围（120-160次/分）</div>
+    </div>
+  `;
+  const slider = document.getElementById('fetalSlider');
+  const rateSpan = document.getElementById('fetalRate');
+  const heart = document.getElementById('fetalHeart');
+  const result = document.getElementById('fetalResult');
+
+  function updateHeart(bpm){
+    rateSpan.textContent = bpm;
+    const duration = 60/bpm;
+    heart.style.animationDuration = duration + 's';
+    if(bpm > 160){
+      result.textContent = '⚠️ 胎心过速！母体应激导致胎儿心率加快，皮质醇升高影响HPA轴调定点';
+      result.className = 'interaction-result result-bad';
+      flashLeftCard();
+      adjustImpactMeter(15);
+    } else if(bpm < 120){
+      result.textContent = '⚠️ 胎心过缓，请关注母体健康！可能影响胎儿氧供';
+      result.className = 'interaction-result result-bad';
+      showHintBubble('胎心过缓，请关注母体健康');
+    } else {
+      result.textContent = '✅ 正常胎心率范围（120-160次/分），胎儿状态良好';
+      result.className = 'interaction-result result-good';
+    }
+  }
+  slider.addEventListener('input', e => updateHeart(parseInt(e.target.value)));
+  updateHeart(140);
+}
+
+/* ===== 阶段专属交互：婴幼儿期 ===== */
+function renderInfancyInteraction(){
+  const pairs = [
+    {emoji:'\u{1F622}', match:'\u{1F931}'},
+    {emoji:'\u{1F60A}', match:'\u{1F37C}'},
+    {emoji:'\u{1F634}', match:'\u{1F6CF}'},
+    {emoji:'\u{1F64B}', match:'\u{1F440}'}
+  ];
+  const cardsData = [];
+  pairs.forEach((p,i)=>{
+    cardsData.push({face:p.emoji, pair:p.match, g:i});
+    cardsData.push({face:p.match, pair:p.emoji, g:i});
+  });
+  for(let i=cardsData.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [cardsData[i],cardsData[j]] = [cardsData[j],cardsData[i]];
+  }
+  stageInteraction.innerHTML = '<div class="interaction-hint">👆 点击卡片翻开，将宝宝信号与回应性照护正确配对（共4对）</div><div class="attachment-game"><div class="attachment-cards" id="attachCards"></div><div class="attach-score">回应性照护得分：<span id="attachScore">0</span>/4</div><div class="interaction-result" id="attachResult">开始配对，建立宝宝的安全感～</div></div>';
+  const cardsEl = document.getElementById('attachCards');
+  const scoreEl = document.getElementById('attachScore');
+  const resultEl = document.getElementById('attachResult');
+  let firstCard=null,secondCard=null,lockBoard=false,matched=0;
+  cardsData.forEach((data,idx)=>{
+    const card=document.createElement('div');
+    card.className='attach-card';
+    card.dataset.g=data.g;card.dataset.face=data.face;card.dataset.pair=data.pair;
+    card.innerHTML='<div class="attach-card-inner"><div class="attach-card-face back">?</div><div class="attach-card-face front">'+data.face+'</div></div>';
+    card.addEventListener('click',()=>{
+      if(lockBoard)return;
+      if(card.classList.contains('flipped')||card.classList.contains('matched'))return;
+      card.classList.add('flipped');
+      if(!firstCard){firstCard=card;return;}
+      secondCard=card;lockBoard=true;
+      if(firstCard.dataset.g===secondCard.dataset.g&&firstCard.dataset.face!==secondCard.dataset.face){
+        addTimer(()=>{
+          firstCard.classList.add('matched');secondCard.classList.add('matched');matched++;
+          scoreEl.textContent=matched;firstCard=null;secondCard=null;lockBoard=false;
+          if(matched===4){resultEl.textContent='✅ 回应性照护满分！宝宝安全感充分建立';resultEl.className='interaction-result result-good';flashRightCard();adjustImpactMeter(-12);spawnConfetti();}
+          else if(matched===3){resultEl.textContent='✅ 配对成功！就差最后一对啦～';resultEl.className='interaction-result result-good';}
+          else{resultEl.textContent='✅ 配对成功！继续寻找宝宝的信号～';resultEl.className='interaction-result result-good';}
+        },400);
+      }else{
+        resultEl.textContent='❌ 配对错误，继续观察再试～';resultEl.className='interaction-result result-bad';
+        addTimer(()=>{firstCard.classList.remove('flipped');secondCard.classList.remove('flipped');firstCard=null;secondCard=null;lockBoard=false;},800);
+      }
+    });
+    cardsEl.appendChild(card);
+  });
+}
+
+/* ===== 阶段专属交互：童年期 ===== */
+function renderChildhoodInteraction(){
+  stageInteraction.innerHTML = '<div class="interaction-hint">👆 点击“加餐”让左侧饮食端下沉，点击“运动”让右侧运动端下沉，目标是让天平尽量平衡（指数接近0）</div><div class="metabolic-scale"><div class="scale-container"><div class="scale-fulcrum"></div><div class="scale-beam" id="scaleBeam"></div><div class="scale-pan left" id="scaleLeft"><div class="pan-icon" id="panLeftIcon">🍔</div><div class="pan-label">饮食</div></div><div class="scale-pan right" id="scaleRight"><div class="pan-icon" id="panRightIcon">🏃</div><div class="pan-label">运动</div></div><div class="scale-pointer" id="scalePointer"></div></div><div class="scale-indicator">代谢负荷指数：<span class="index-val" id="scaleIndex">0</span><span class="index-unit">（范围-5到+5，越接近0越好）</span></div><div class="interaction-result" id="scaleResult">目标：让指数接近0，保持代谢平衡</div><div class="scale-buttons"><button class="scale-btn food" id="foodBtn">🍔 加餐</button><button class="scale-btn exercise" id="exerciseBtn">🏃 运动</button></div></div>';
+  let foodCount = 0;
+  let exerciseCount = 0;
+  const beam = document.getElementById('scaleBeam');
+  const leftPan = document.getElementById('scaleLeft');
+  const rightPan = document.getElementById('scaleRight');
+  const pointer = document.getElementById('scalePointer');
+  const indexEl = document.getElementById('scaleIndex');
+  const result = document.getElementById('scaleResult');
+
+  function updateScale(){
+    // index > 0: 饮食多，左边沉
+    // index < 0: 运动多，右边沉
+    const index = foodCount - exerciseCount;
+    const clamped = Math.max(-5, Math.min(5, index));
+    // 梁的旋转：左边重则逆时针（左下），即正角度
+    const beamAngle = clamped * 7;
+    beam.style.transform = 'rotate(' + beamAngle + 'deg)';
+    // 指针反向旋转
+    pointer.style.transform = 'rotate(' + (-beamAngle) + 'deg)';
+    // 左盘跟随梁下沉（当左边重时左下沉）
+    // 尽量盘是绑在梁两端的，梁旋转后左端下沉
+    const leftDrop = clamped > 0 ? clamped * 5 : 0;
+    const rightDrop = clamped < 0 ? -clamped * 5 : 0;
+    // 左盘位置：当左边重时下沉（leftDrop > 0）
+    leftPan.style.transform = 'translateY(' + leftDrop + 'px)';
+    rightPan.style.transform = 'translateY(' + rightDrop + 'px)';
+    indexEl.textContent = clamped;
+    // 更新图标数量提示
+    document.getElementById('panLeftIcon').setAttribute('data-count', foodCount);
+    document.getElementById('panRightIcon').setAttribute('data-count', exerciseCount);
+    if(Math.abs(clamped) <= 1){
+      result.textContent = '✅ 代谢平衡优秀！能量摄入与消耗匹配，代谢程序化最佳状态';
+      result.className = 'interaction-result result-good';
+      flashRightCard();
+    } else if(clamped >= 3){
+      result.textContent = '⚠️ 代谢超负荷！营养过剩 vs 运动不足 → 代谢程序化风险升高';
+      result.className = 'interaction-result result-bad';
+      flashLeftCard();
+      adjustImpactMeter(10);
+    } else if(clamped <= -3){
+      result.textContent = '⚠️ 运动过度！消耗过多 vs 营养不足 → 营养不良风险';
+      result.className = 'interaction-result result-bad';
+      adjustImpactMeter(8);
+    } else if(clamped > 0){
+      result.textContent = '≡ 饮食略多，建议增加运动让天平回归平衡';
+      result.className = 'interaction-result result-info';
+    } else {
+      result.textContent = '≡ 运动略多，建议适当加餐让天平回归平衡';
+      result.className = 'interaction-result result-info';
+    }
+  }
+  document.getElementById('foodBtn').addEventListener('click', ()=>{
+    if(foodCount < 8){ foodCount++; updateScale(); }
+  });
+  document.getElementById('exerciseBtn').addEventListener('click', ()=>{
+    if(exerciseCount < 8){ exerciseCount++; updateScale(); }
+  });
+  updateScale();
+}
+
+/* ===== 阶段专属交互：青春期 ===== */
+function renderAdolescenceInteraction(){
+  stageInteraction.innerHTML = `
+    <div class="interaction-hint">👆 共 3 轮模拟考试压力。灯为<span style="color:#2ECC71;font-weight:700">绿色</span>时请等待，突然变为<span style="color:#ff4757;font-weight:700">红色</span>时迅速点击“划车”！</div>
+    <div class="traffic-light-game">
+      <div class="traffic-round-info">第 <span id="tlRound">1</span> / 3 轮</div>
+      <div class="traffic-light green" id="tlLight"></div>
+      <div class="traffic-label" id="tlLabel">准备就纪，等待绿灯变红灯...</div>
+      <button class="brake-btn" id="tlBrake" disabled>🛑 划车！</button>
+      <div class="traffic-stats">
+        <div>✅ 正确: <span id="tlCorrect">0</span></div>
+        <div>❌ 错误: <span id="tlWrong">0</span></div>
+      </div>
+      <div class="interaction-result" id="tlResult">点击下方“开始游戏”按钮开始</div>
+      <button class="restart-btn" id="tlStart">🎯 开始游戏</button>
+    </div>
+  `;
+  let round = 1;
+  let score = 0;
+  let mistakes = 0;
+  let waitingForClick = false;
+  let lightIsRed = false;
+  let gameActive = false;
+  let gameTimeout, resultTimeout;
+  const light = document.getElementById('tlLight');
+  const label = document.getElementById('tlLabel');
+  const brake = document.getElementById('tlBrake');
+  const startBtn = document.getElementById('tlStart');
+  const roundEl = document.getElementById('tlRound');
+  const correctEl = document.getElementById('tlCorrect');
+  const wrongEl = document.getElementById('tlWrong');
+  const result = document.getElementById('tlResult');
+
+  function startRound(){
+    if(round > 3){ finishGame(); return; }
+    roundEl.textContent = round;
+    // 先显示绿灯
+    light.className = 'traffic-light green';
+    lightIsRed = false;
+    waitingForClick = false;
+    brake.disabled = true;
+    label.textContent = '🟢 绿灯，请等待...';
+    result.textContent = '第' + round + '轮：绿灯中，准备好，红灯一亮立即划车！';
+    result.className = 'interaction-result result-info';
+    // 随机延迟后变红灯
+    const delay = 1000 + Math.random() * 2000;
+    gameTimeout = setTimeout(()=>{
+      light.classList.remove('green');
+      light.classList.add('red');
+      lightIsRed = true;
+      label.textContent = '⚠️ 红灯！快划车！';
+      waitingForClick = true;
+      brake.disabled = false;
+      result.textContent = '🔴 红灯亮起！迅速点击划车！';
+      // 2秒内必须点击
+      resultTimeout = setTimeout(()=>{
+        if(waitingForClick){
+          mistakes++;
+          wrongEl.textContent = mistakes;
+          result.textContent = '⏰ 反应太慢！错过划车时机 → 情绪调节失误';
+          result.className = 'interaction-result result-bad';
+          adjustImpactMeter(15);
+        }
+        round++;
+        setTimeout(startRound, 1500);
+      }, 2000);
+    }, delay);
+  }
+
+  function finishGame(){
+    brake.disabled = true;
+    if(score === 3){
+      result.textContent = '🎉 全部正确！情绪调节满分！青春期前额叶发育良好，冲动控制优秀';
+      result.className = 'interaction-result result-good';
+      flashRightCard();
+    } else {
+      result.textContent = '完成！正确' + score + '/3，失误' + mistakes + '次。情绪调节仍有提升空间，点冻“再来一轮”继续练习';
+      result.className = 'interaction-result result-info';
+    }
+    startBtn.textContent = '🔄 再来一轮';
+    startBtn.style.display = '';
+    startBtn.disabled = false;
+  }
+
+  brake.addEventListener('click', ()=>{
+    if(!waitingForClick) return;
+    waitingForClick = false;
+    clearTimeout(resultTimeout);
+    if(lightIsRed){
+      score++;
+      correctEl.textContent = score;
+      result.textContent = '✅ 正确划车！情绪调节成功';
+      result.className = 'interaction-result result-good';
+      adjustImpactMeter(-5);
+    }
+    light.classList.remove('red');
+    round++;
+    setTimeout(startRound, 1000);
+  });
+
+  startBtn.addEventListener('click', ()=>{
+    round = 1; score = 0; mistakes = 0;
+    correctEl.textContent = 0;
+    wrongEl.textContent = 0;
+    startBtn.style.display = 'none';
+    gameActive = true;
+    startRound();
+  });
+}
+
+/* ===== 阶段专属交互：成年期 ===== */
+function renderAdulthoodInteraction(){
+  stageInteraction.innerHTML = `
+    <div class="interaction-hint">👆 压力会加速端粒磨损。点击"应对"按钮减少端粒损耗，保持染色体健康</div>
+    <div class="telomere-sim">
+      <div class="tel-chromosome" id="telChromosome">
+        <div class="tel-end left" id="telEndL"></div>
+        <div class="tel-body" id="telBody"></div>
+        <div class="tel-end right" id="telEndR"></div>
+      </div>
+      <div class="tel-info">
+        <div>端粒长度：<span id="telLength">100</span>%</div>
+        <div>保护措施：<span id="telProt">0</span> 次</div>
+      </div>
+      <div class="tel-buttons">
+        <button class="tel-btn stress" id="telStress">😤 压力事件</button>
+        <button class="tel-btn protect" id="telProtect">🧘 应对保护</button>
+      </div>
+      <div class="tel-hint">⚠️ 压力事件每次消耗10%端粒，应对保护每次恢复5%（上限100%）</div>
+      <div class="interaction-result" id="telResult">模拟压力对端粒的影响</div>
+    </div>
+  `;
+  let telomere = 100;
+  let protections = 0;
+  const chrom = document.getElementById('telChromosome');
+  const body = document.getElementById('telBody');
+  const endL = document.getElementById('telEndL');
+  const endR = document.getElementById('telEndR');
+  const lenEl = document.getElementById('telLength');
+  const protEl = document.getElementById('telProt');
+  const result = document.getElementById('telResult');
+
+  function updateTelomere(){
+    telomere = Math.max(0, Math.min(100, telomere));
+    lenEl.textContent = telomere;
+    body.style.background = telomere > 50 ? 'linear-gradient(90deg, #667eea, #764ba2)' : telomere > 20 ? 'linear-gradient(90deg, #f6ad55, #f56565)' : '#ff4757';
+    const intensity = 100 - telomere;
+    chrom.style.opacity = 0.3 + (telomere/100) * 0.7;
+    if(telomere <= 20){
+      result.textContent = '⚠️ 警告：端粒严重缩短！细胞衰老加速，慢性病风险大幅上升';
+      result.className = 'interaction-result result-bad';
+    } else if(telomere <= 50){
+      result.textContent = '⚡ 注意：端粒已损耗过半，需要更多保护措施';
+      result.className = 'interaction-result result-info';
+    }
+  }
+
+  document.getElementById('telStress').addEventListener('click', ()=>{
+    telomere -= 10;
+    updateTelomere();
+    adjustImpactMeter(8);
+    flashChromosome();
+  });
+
+  document.getElementById('telProtect').addEventListener('click', ()=>{
+    telomere += 5;
+    protections++;
+    protEl.textContent = protections;
+    updateTelomere();
+    adjustImpactMeter(-5);
+    result.textContent = '✅ 保护措施生效！端粒得到修复，染色体更稳定';
+    result.className = 'interaction-result result-good';
+  });
+
+  function flashChromosome(){
+    chrom.style.transform = 'scale(0.95)';
+    setTimeout(()=>chrom.style.transform = '', 200);
+  }
+}
+
+/* ===== 阶段专属交互：老年期 ===== */
+function renderElderlyInteraction(){
+  // 用SVG绘制一棵大树，分成3x3=9块，每块显示树的一部分
+  const treeSVG = `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+    <rect width="300" height="300" fill="#1a1f36"/>
+    <ellipse cx="150" cy="80" rx="55" ry="45" fill="#27ae60"/>
+    <ellipse cx="105" cy="100" rx="40" ry="35" fill="#2ecc71"/>
+    <ellipse cx="195" cy="100" rx="40" ry="35" fill="#2ecc71"/>
+    <ellipse cx="150" cy="55" rx="40" ry="35" fill="#2ecc71"/>
+    <ellipse cx="120" cy="70" rx="35" ry="30" fill="#27ae60"/>
+    <ellipse cx="180" cy="70" rx="35" ry="30" fill="#27ae60"/>
+    <rect x="135" y="120" width="30" height="80" rx="4" fill="#8B4513"/>
+    <rect x="130" y="140" width="10" height="40" rx="3" fill="#6B3410"/>
+    <rect x="160" y="150" width="10" height="35" rx="3" fill="#6B3410"/>
+    <ellipse cx="120" cy="200" rx="25" ry="12" fill="#2ecc71" opacity="0.6"/>
+    <ellipse cx="180" cy="205" rx="22" ry="10" fill="#2ecc71" opacity="0.5"/>
+    <circle cx="80" cy="120" r="6" fill="#e74c3c" opacity="0.7"/>
+    <circle cx="220" cy="130" r="5" fill="#f39c12" opacity="0.7"/>
+    <circle cx="100" cy="160" r="4" fill="#e74c3c" opacity="0.5"/>
+  </svg>`;
+  // 将SVG转为data URI
+  const svgData = 'data:image/svg+xml,' + encodeURIComponent(treeSVG);
+  const bgUrl = 'url(' + svgData + ')';
+  
+  stageInteraction.innerHTML = `
+    <div class="interaction-hint">👆 点击方格交换位置，将打乱的拼图还原为完整的生命之树</div>
+    <div class="puzzle-game">
+      <div class="puzzle-header">
+        <span>已还原：<span id="puzzleSolved">0</span>/9</span>
+        <span class="puzzle-preview-hint">🔑 点击查看原图</span>
+      </div>
+      <div class="puzzle-preview" id="puzzlePreview" style="background-image:' + bgUrl + ';'></div>
+      <div class="puzzle-grid" id="puzzleGrid"></div>
+      <div class="interaction-result" id="puzzleResult">点击一个方格选中，再点击另一个方格交换位置</div>
+    </div>
+  `;
+  const grid = document.getElementById('puzzleGrid');
+  const solvedEl = document.getElementById('puzzleSolved');
+  const result = document.getElementById('puzzleResult');
+  const preview = document.getElementById('puzzlePreview');
+
+  // 9块拼图，每块对应大树的一部分（通过background-position切割）
+  const correctOrder = [0,1,2,3,4,5,6,7,8];
+  let shuffled = [...correctOrder];
+  let selected = null;
+
+  // 打乱
+  do {
+    for(let i = shuffled.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i+1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+  } while(shuffled.every((v,i)=>v===correctOrder[i]));
+
+  function getBgPos(pieceIdx){
+    const col = pieceIdx % 3;
+    const row = Math.floor(pieceIdx / 3);
+    // background-size: 300% 300% means each cell shows 1/3
+    // position: col*50% row*50%  (0%, 50%, 100%)
+    const x = col * 50;
+    const y = row * 50;
+    return x + '% ' + y + '%';
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    shuffled.forEach((pieceIdx, gridIdx)=>{
+      const cell = document.createElement('div');
+      cell.className = 'puzzle-cell';
+      cell.style.backgroundImage = bgUrl;
+      cell.style.backgroundSize = '300% 300%';
+      cell.style.backgroundPosition = getBgPos(pieceIdx);
+      if(pieceIdx === correctOrder[gridIdx]){
+        cell.classList.add('correct');
+        cell.style.borderColor = '#2ed573';
+        cell.style.boxShadow = '0 0 8px rgba(46,213,115,0.4)';
+      }
+      if(selected === gridIdx){
+        cell.classList.add('selected');
+      }
+      cell.addEventListener('click', ()=>{
+        if(selected === null){
+          selected = gridIdx;
+        } else if(selected === gridIdx){
+          selected = null;
+        } else {
+          [shuffled[selected], shuffled[gridIdx]] = [shuffled[gridIdx], shuffled[selected]];
+          selected = null;
+        }
+        render();
+      });
+      grid.appendChild(cell);
+    });
+    const solved = shuffled.filter((v,i)=>v===correctOrder[i]).length;
+    solvedEl.textContent = solved;
+    if(solved === 9){
+      result.textContent = '🎉 恭喜！完整生命之树拼图还原成功！老年期正性应激可逆转早期损伤，让生命之树重新焕发生机';
+      result.className = 'interaction-result result-good';
+      flashRightCard();
+      adjustImpactMeter(-15);
+    } else if(solved >= 6){
+      result.textContent = '快完成了！还差' + (9-solved) + '块';
+      result.className = 'interaction-result result-info';
+    } else {
+      result.textContent = '继续交换方格，找到每个位置对应的树的部分';
+      result.className = 'interaction-result result-info';
+    }
+  }
+  
+  // 点击预览图可切换显示/隐藏
+  let previewVisible = false;
+  preview.style.display = 'none';
+  preview.addEventListener('click', ()=>{
+    previewVisible = !previewVisible;
+    preview.style.display = previewVisible ? 'block' : 'none';
+  });
+  // 用header中的hint触发预览
+  document.querySelector('.puzzle-preview-hint').addEventListener('click', (e)=>{
+    previewVisible = !previewVisible;
+    preview.style.display = previewVisible ? 'block' : 'none';
+  });
+  
+  render();
+}
+
+/* 动态影响计微调 */
+function adjustImpactMeter(delta){
+  const current = parseInt(meterValue.textContent) || 0;
+  const stageProgress = activeStageIdx >= 0 ? stages[activeStageIdx].progress : 50;
+  const sliderVal = parseInt(stressSlider.value);
+  let base = activeStageIdx >= 0 ? Math.round((stageProgress * 0.4) + (sliderVal * 0.6)) : sliderVal;
+  let newPct = Math.max(0, Math.min(100, base + delta));
+  animateNumber('meterValue', newPct);
+  let color;
+  if(newPct <= 30) color = 'linear-gradient(90deg,#2ECC71,#F1C40F)';
+  else if(newPct <= 55) color = 'linear-gradient(90deg,#F1C40F,#F39C12)';
+  else if(newPct <= 75) color = 'linear-gradient(90deg,#F39C12,#E67E22)';
+  else if(newPct <= 90) color = 'linear-gradient(90deg,#E67E22,#E74C3C)';
+  else color = 'linear-gradient(90deg,#E74C3C,#7B2D8E)';
+  progressBar.style.background = color;
+  progressBar.style.width = newPct + '%';
+}
+
+/* ===== 初始化 ===== */
+window.addEventListener('load', () => {
+  updateTimelineProgress(0);
+  syncImpactMeter();
+});
+
+window.addEventListener('resize', () => {
+  if (activeStageIdx >= 0) updateTimelineProgress(activeStageIdx);
+});
+
+stressSlider.dispatchEvent(new Event('input'));
+
+})();
+</script>
+
+</body>
+</html>
